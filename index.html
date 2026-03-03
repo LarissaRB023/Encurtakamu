@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificador de Link Seguro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🔎 Verificador de Link Seguro</h1>
+
+<input type="text" id="url" placeholder="Cole o link aqui">
+<br>
+<button onclick="resolver()">Analisar</button>
+
+<div class="resultado" id="resultado"></div>
+
+<script>
+async function resolver(){
+    const url = document.getElementById("url").value;
+
+    if(!url){
+        document.getElementById("resultado").innerText = "Cole um link válido!";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:3000/resolver",{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify({ url })
+        });
+
+        const data = await response.json();
+
+        if(data.error){
+            document.getElementById("resultado").innerText = "Erro: " + data.error;
+        } else {
+            document.getElementById("resultado").innerText = "Destino Final: " + data.finalUrl;
+        }
+    } catch(err){
+        document.getElementById("resultado").innerText = "Erro ao conectar com o servidor!";
+    }
+}
+</script>
+
+</body>
+</html>
